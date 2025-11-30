@@ -11,3 +11,9 @@ sudo docker-compose up
 
 ## stop 
 sudo docker-compose down -v
+
+## to run the project's docker compose
+sudo docker-compose -f docker-compose_db.yaml up
+
+## to stop it
+sudo docker-compose -f docker-compose_db.yaml down

@@ -1,11 +1,10 @@
-version: "2.0"
 services:
   mariadb:
     image: mariadb:latest
-    container_name: mariadb_init
+    container_name: mariadb_container
     environment:
       MARIADB_ROOT_PASSWORD: pass
-      MARIADB_DATABASE: mydb
+      MARIADB_DATABASE: testdb
       MARIADB_USER: myuser
       MARIADB_PASSWORD: mypass
     ports:
