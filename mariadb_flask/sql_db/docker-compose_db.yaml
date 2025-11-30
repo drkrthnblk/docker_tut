@@ -1,0 +1,20 @@
+version: "2.0"
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: mariadb_init
+    environment:
+      MARIADB_ROOT_PASSWORD: pass
+      MARIADB_DATABASE: mydb
+      MARIADB_USER: myuser
+      MARIADB_PASSWORD: mypass
+    ports:
+      - "3307:3306"
+    volumes:
+      # If using a custom image, the COPY command in Dockerfile handles this.
+      # If not using a custom image, mount your init.sql directly:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - mariadb_data:/var/tmp/mysql # Persistent storage for MariaDB data
+
+volumes:
+  mariadb_data:

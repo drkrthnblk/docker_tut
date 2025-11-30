@@ -1,0 +1,38 @@
+version: "3.0"
+services:
+  web:
+    build:
+      context: ./flask_bknd
+      dockerfile: Dockerfile
+    container_name: web_container
+    ports:
+      - "8000:5000"
+    environment:
+      DB_HOST: mariadb
+      DB_USER: myuser
+      DB_PASSWORD: mypass
+      DB_NAME: testdb
+      WORKERS: 2
+      THREADS: 2
+      TIMEOUT: 60
+    depends_on:
+      - mariadb
+
+  mariadb:
+    image: mariadb:latest
+    container_name: mariadb_container
+    environment:
+      MARIADB_ROOT_PASSWORD: pass
+      MARIADB_DATABASE: testdb
+      MARIADB_USER: myuser
+      MARIADB_PASSWORD: mypass
+    ports:
+      - "3307:3306"
+    volumes:
+      # If using a custom image, the COPY command in Dockerfile handles this.
+      # If not using a custom image, mount your init.sql directly:
+      - ./sql_db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - mariadb_data:/var/tmp/mysql # Persistent storage for MariaDB data
+
+volumes:
+  mariadb_data:
