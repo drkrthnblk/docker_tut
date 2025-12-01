@@ -14,6 +14,12 @@ services:
       # If not using a custom image, mount your init.sql directly:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
       - mariadb_data:/var/tmp/mysql # Persistent storage for MariaDB data
+    networks:
+      - app-network
 
 volumes:
   mariadb_data:
+
+networks:
+  app-network:
+    driver: bridge
